@@ -4,5 +4,5 @@ var count:int = 0
 
 @rpc("any_peer", "reliable")
 func on_client_clicked() -> void:
-	count += 1
+	count += 10
 	$"Important Count".text = str(count)

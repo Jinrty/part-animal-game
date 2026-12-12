@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://epmufwcb4q84"]
+
+[ext_resource type="Script" uid="uid://cyd650baqwfel" path="res://scenes/host.gd" id="1_2kyju"]
+
+[node name="Host" type="Control" unique_id=47914057]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2kyju")
+
+[node name="Label" type="Label" parent="." unique_id=1812185350]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 94.0
+offset_right = 471.0
+offset_bottom = 306.0
+theme_override_font_sizes/font_size = 128
+text = "HOST"
+
+[node name="Important Count" type="Label" parent="." unique_id=50079333]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 24.0
+offset_right = 294.0
+offset_bottom = 91.0
+theme_override_font_sizes/font_size = 48

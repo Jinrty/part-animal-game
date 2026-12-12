@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bmad67xx4gccw"]
+
+[ext_resource type="Script" uid="uid://db17qejhpbgj8" path="res://scripts/client.gd" id="1_5f806"]
+
+[node name="Client" type="Control" unique_id=270014023]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5f806")
+
+[node name="Label" type="Label" parent="." unique_id=1609754644]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 136.0
+offset_right = 451.0
+offset_bottom = 320.0
+theme_override_font_sizes/font_size = 128
+text = "CLIENT"
+
+[node name="Button" type="Button" parent="." unique_id=870096714]
+layout_mode = 0
+offset_left = 379.0
+offset_top = 82.0
+offset_right = 512.0
+offset_bottom = 140.0
+text = "Important!"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cyd650baqwfel" path="res://scenes/host.gd" id="1_2kyju"]
 
-[node name="Host" type="Control" unique_id=47914057]
+[node name="Thing" type="Control" unique_id=47914057]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,17 +13,42 @@ script = ExtResource("1_2kyju")
 
 [node name="Label" type="Label" parent="." unique_id=1812185350]
 layout_mode = 0
-offset_left = 35.0
-offset_top = 94.0
-offset_right = 471.0
-offset_bottom = 306.0
-theme_override_font_sizes/font_size = 128
+offset_left = 399.0
+offset_top = 6.0
+offset_right = 569.0
+offset_bottom = 94.0
+theme_override_font_sizes/font_size = 64
 text = "HOST"
 
 [node name="Important Count" type="Label" parent="." unique_id=50079333]
 layout_mode = 0
-offset_left = 200.0
-offset_top = 24.0
-offset_right = 294.0
-offset_bottom = 91.0
+offset_left = 466.0
+offset_top = 248.0
+offset_right = 560.0
+offset_bottom = 315.0
 theme_override_font_sizes/font_size = 48
+
+[node name="Traitor" type="Button" parent="." unique_id=1165743362]
+layout_mode = 0
+offset_left = 452.0
+offset_top = 198.0
+offset_right = 508.0
+offset_bottom = 225.0
+text = "Altert traitor
+"
+
+[node name="Category" type="Label" parent="." unique_id=7443665]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 25.0
+offset_right = 133.0
+offset_bottom = 48.0
+
+[node name="Options" type="Label" parent="." unique_id=2055838855]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 108.0
+offset_right = 315.0
+offset_bottom = 304.0
+
+[connection signal="pressed" from="Traitor" to="." method="_on_traitor_pressed"]

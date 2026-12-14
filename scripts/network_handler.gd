@@ -11,7 +11,7 @@ const DEFAULT_SERVER_IP = "localhost"
 const MAX_CONNECTIONS = 8
 
 var players = {}
-var player_info = {"name": "Name"}
+var player_info = {"name": "Dummy", "score" : 0}
 var players_loaded = 0
 
 

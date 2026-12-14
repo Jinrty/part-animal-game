@@ -13,35 +13,44 @@ script = ExtResource("1_5f806")
 
 [node name="Label" type="Label" parent="." unique_id=1609754644]
 layout_mode = 0
-offset_left = 17.0
-offset_top = 136.0
-offset_right = 451.0
-offset_bottom = 320.0
-theme_override_font_sizes/font_size = 128
+offset_left = 33.0
+offset_top = 11.0
+offset_right = 141.0
+offset_bottom = 56.0
+theme_override_font_sizes/font_size = 32
 text = "CLIENT"
 
 [node name="Button" type="Button" parent="." unique_id=870096714]
 layout_mode = 0
-offset_left = 379.0
-offset_top = 82.0
-offset_right = 512.0
-offset_bottom = 140.0
+offset_left = 456.0
+offset_top = 274.0
+offset_right = 554.0
+offset_bottom = 312.0
 text = "Important!"
 
 [node name="Secret" type="Label" parent="." unique_id=1876095828]
 layout_mode = 0
-offset_left = 50.0
-offset_top = 114.0
-offset_right = 132.0
-offset_bottom = 147.0
-text = "f"
-
-[node name="Not Secret" type="Label" parent="." unique_id=881426589]
-layout_mode = 0
-offset_left = 202.0
+offset_left = 35.0
 offset_top = 65.0
-offset_right = 261.0
-offset_bottom = 91.0
-text = "t"
+offset_right = 117.0
+offset_bottom = 98.0
+
+[node name="Word" type="TextEdit" parent="." unique_id=1079872914]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 85.0
+offset_right = 163.0
+offset_bottom = 120.0
+
+[node name="Submit" type="Button" parent="." unique_id=1094149676]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 134.0
+offset_right = 130.0
+offset_bottom = 165.0
+text = "Submit
+"
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="text_changed" from="Word" to="." method="_on_word_text_changed"]
+[connection signal="pressed" from="Submit" to="." method="_on_submit_pressed"]

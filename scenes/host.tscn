@@ -48,7 +48,17 @@ offset_bottom = 48.0
 layout_mode = 0
 offset_left = 20.0
 offset_top = 108.0
-offset_right = 315.0
-offset_bottom = 304.0
+offset_right = 224.0
+offset_bottom = 231.0
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Current hint" type="Label" parent="." unique_id=1538620569]
+layout_mode = 0
+offset_left = 255.0
+offset_top = 277.0
+offset_right = 341.0
+offset_bottom = 309.0
 
 [connection signal="pressed" from="Traitor" to="." method="_on_traitor_pressed"]

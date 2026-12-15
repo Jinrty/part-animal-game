@@ -7,13 +7,6 @@ var player_id:int
 func _ready() -> void:
 	player_id = multiplayer.get_unique_id()
 
-func _on_button_pressed() -> void:
-	rpc_id(1, "client_clicked")
-	
-@rpc("any_peer", "reliable")
-func client_clicked() -> void:
-	pass
-
 
 @rpc("authority", "reliable")
 func traitor(traitor_ID:int, secret_word:String):

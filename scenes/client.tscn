@@ -20,14 +20,6 @@ offset_bottom = 56.0
 theme_override_font_sizes/font_size = 32
 text = "CLIENT"
 
-[node name="Button" type="Button" parent="." unique_id=870096714]
-layout_mode = 0
-offset_left = 456.0
-offset_top = 274.0
-offset_right = 554.0
-offset_bottom = 312.0
-text = "Important!"
-
 [node name="Secret" type="Label" parent="." unique_id=1876095828]
 layout_mode = 0
 offset_left = 35.0
@@ -51,6 +43,5 @@ offset_bottom = 165.0
 text = "Submit
 "
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="text_changed" from="Word" to="." method="_on_word_text_changed"]
 [connection signal="pressed" from="Submit" to="." method="_on_submit_pressed"]

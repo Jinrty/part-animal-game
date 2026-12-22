@@ -11,37 +11,116 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_5f806")
 
-[node name="Label" type="Label" parent="." unique_id=1609754644]
+[node name="Client" type="Label" parent="." unique_id=1609754644]
 layout_mode = 0
-offset_left = 33.0
-offset_top = 11.0
-offset_right = 141.0
-offset_bottom = 56.0
+offset_left = 463.0
+offset_top = 4.0
+offset_right = 571.0
+offset_bottom = 49.0
 theme_override_font_sizes/font_size = 32
 text = "CLIENT"
 
 [node name="Secret" type="Label" parent="." unique_id=1876095828]
 layout_mode = 0
-offset_left = 35.0
-offset_top = 65.0
-offset_right = 117.0
-offset_bottom = 98.0
+offset_left = 142.0
+offset_top = 17.0
+offset_right = 400.0
+offset_bottom = 50.0
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
 
-[node name="Word" type="TextEdit" parent="." unique_id=1079872914]
-layout_mode = 0
-offset_left = 38.0
-offset_top = 85.0
-offset_right = 163.0
-offset_bottom = 120.0
+[node name="Turn_screen" type="Control" parent="." unique_id=1036717651]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Submit" type="Button" parent="." unique_id=1094149676]
+[node name="Word" type="TextEdit" parent="Turn_screen" unique_id=1079872914]
 layout_mode = 0
-offset_left = 67.0
-offset_top = 134.0
-offset_right = 130.0
-offset_bottom = 165.0
+offset_left = 211.0
+offset_top = 105.0
+offset_right = 336.0
+offset_bottom = 140.0
+
+[node name="Submit" type="Button" parent="Turn_screen" unique_id=1094149676]
+layout_mode = 0
+offset_left = 242.0
+offset_top = 151.0
+offset_right = 305.0
+offset_bottom = 182.0
 text = "Submit
 "
 
-[connection signal="text_changed" from="Word" to="." method="_on_word_text_changed"]
-[connection signal="pressed" from="Submit" to="." method="_on_submit_pressed"]
+[node name="Wait_screen" type="Control" parent="." unique_id=1155679855]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Wait_screen" unique_id=1539301138]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "It is not your turn rn"
+
+[node name="Circle_end_screen" type="Control" parent="." unique_id=609664039]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Circle_end_screen" unique_id=1186763073]
+layout_mode = 0
+offset_left = 149.0
+offset_top = 65.0
+offset_right = 432.0
+offset_bottom = 104.0
+text = "Do you think you know who is a spy?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="I_Know" type="Button" parent="Circle_end_screen" unique_id=46932104]
+layout_mode = 0
+offset_left = 244.0
+offset_top = 129.0
+offset_right = 334.0
+offset_bottom = 160.0
+text = "Yes I know"
+
+[node name="I_Dont" type="Button" parent="Circle_end_screen" unique_id=561549609]
+layout_mode = 0
+offset_left = 241.0
+offset_top = 168.0
+offset_right = 335.0
+offset_bottom = 199.0
+text = "No I do not"
+
+[node name="test" type="Button" parent="." unique_id=917063756]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 290.0
+offset_right = 53.0
+offset_bottom = 318.0
+
+[connection signal="text_changed" from="Turn_screen/Word" to="." method="_on_word_text_changed"]
+[connection signal="pressed" from="Turn_screen/Submit" to="." method="_on_submit_pressed"]
+[connection signal="pressed" from="test" to="." method="_on_test_pressed"]

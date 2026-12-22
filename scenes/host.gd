@@ -1,15 +1,28 @@
 extends Control
 
+signal start
+
+const word_packs: Dictionary = {
+	"Animals" : ["Wolf", "Lion", "Goose", "Dog", "Cat", "Horse", "Bee",
+	"Goat", "Chameleon", "Pig", "Cow", "Ant", "Monkey", "Lizard", "Parrot",
+	"Rat", "Elephant", "Ladybug", "Frog", "Hiena", "Snake", "Whale", "Shark",
+	"Octopus", "Eagle"],
+	
+	"Food" : ["Sushi", "Sandwich", "Tomato soup", "Cereal", "Ice Cream", "Pizza", "Cake"]
+}
+
 var count:int = 0
 var traitor_ID:int
-var words:Array[String] = []
+var words:Array = []
 var secret_word:String
 var current_category:String
-var current_file = FileAccess.open("res://other_files/traitor_game/animals.txt", FileAccess.READ)
 var turn_order:Array = []
+var current_player_index:int
+var circle:int = 1
+var players_ready:int
 
 func _ready() -> void:
-	make_game("Mulitplayer", "Masterpiece", "Minigames")
+	make_game("Multiplayer", "Masterpiece", "Minigames")
 
 func make_game(q:String,w:String,e:String) -> void:
 	pick_traitor()
@@ -17,27 +30,19 @@ func make_game(q:String,w:String,e:String) -> void:
 	pick_word()
 	load_turn_order()
 	load_UI()
+	await start
+	alert()
+	show_turn_or_wait_screen(turn_order[current_player_index])
 
 func pick_traitor() -> void:
 	var temp:int = randi_range(0, NetworkHandler.players.size() - 1)
 	traitor_ID = NetworkHandler.players.keys()[temp]
 
 func add_words() -> void:
-	var directory = DirAccess.open("res://other_files/traitor_game")
-	var files:Array = directory.get_files()
-	for i in files:
-		if ".tmp" in i:
-			files.erase(i)
+	var temp_categories = word_packs.keys()
+	current_category = temp_categories[randi_range(0, temp_categories.size() - 1)]
+	words = word_packs[current_category]
 	
-	var path:String = "res://other_files/traitor_game/" + files[randi_range(0, files.size() - 1)]
-	current_file = FileAccess.open(path, FileAccess.READ)
-	
-	var file_as_text = current_file.get_as_text()
-	var seperate_words = file_as_text.split("\n")
-	for x in seperate_words:
-		if(x != ""):
-			words.append(x)
-
 func pick_word() -> void:
 	var temp:int = randi_range(0, words.size() - 1)
 	secret_word = words[temp]
@@ -47,25 +52,71 @@ func load_turn_order() -> void:
 	
 	temp.shuffle()
 	turn_order = temp.duplicate()
+	current_player_index = 0
 	
-		
+func alert() -> void:
+	for x in NetworkHandler.players.keys():
+		if x == traitor_ID:
+			rpc_id(traitor_ID, "traitor")
+		else:
+			rpc_id(x, "innocent", secret_word)		
 
 func load_UI() -> void:
 	for x in words:
 		$Options.text += " " + x
+		
 
 #=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 
+@rpc("any_peer", "reliable")
+func client_ready() -> void:
+	players_ready += 1
+	if players_ready == NetworkHandler.players.size():
+		start.emit()
 
 @rpc("any_peer", "reliable")
 func submit_hint(word, player_id) -> void:	
 	$"Current hint".text = "The hint from " + NetworkHandler.players[player_id]["name"] + " is: " + word
+	if  current_player_index == turn_order.size() - 1:
+		current_player_index = 0
+		print("circle finished")
+		
+		for player_ID in turn_order:
+			if player_ID == traitor_ID:
+				rpc_id(player_ID ,"show_circle_end_screen", true)
+			else:
+				rpc_id(player_ID ,"show_circle_end_screen", false)
+	else:
+		current_player_index += 1
+		show_turn_or_wait_screen(turn_order[current_player_index])
 	
-func _on_traitor_pressed() -> void:
-	rpc("traitor", traitor_ID, secret_word)
 
 @rpc("authority", "reliable")
 func traitor():
 	pass
+
+@rpc("authority", "reliable")
+func innocent(word):
+	pass
+
+func show_turn_or_wait_screen(target_ID: int) -> void:
+	for id in turn_order:
+		if id == target_ID:
+			rpc_id(target_ID, "show_turn_screen")
+		else:
+			rpc_id(id, "show_wait_screen")
 	
+@rpc("authority", "reliable")
+func show_turn_screen() -> void:
+	pass
+
+@rpc("authority", "reliable")
+func show_wait_screen() -> void:
+	pass
 	
+@rpc("authority", "reliable")
+func show_circle_end_screen() -> void:
+	pass
+	
+func manage_turn() -> void:
+	return

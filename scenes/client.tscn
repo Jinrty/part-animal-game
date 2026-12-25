@@ -77,7 +77,7 @@ offset_right = 20.0
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
-text = "It is not your turn rn"
+text = "Please wait"
 
 [node name="Circle_end_screen" type="Control" parent="." unique_id=609664039]
 visible = false
@@ -114,13 +114,29 @@ offset_right = 335.0
 offset_bottom = 199.0
 text = "No I do not"
 
-[node name="test" type="Button" parent="." unique_id=917063756]
+[node name="Spy_Circle_end_screen" type="Control" parent="." unique_id=267996826]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Spy_Circle_end_screen" unique_id=1798101686]
 layout_mode = 0
-offset_left = 4.0
-offset_top = 290.0
-offset_right = 53.0
-offset_bottom = 318.0
+offset_left = 127.0
+offset_top = 82.0
+offset_right = 404.0
+offset_bottom = 105.0
+text = "You are a spy so you don't matter : )"
+
+[node name="Button" type="Button" parent="Spy_Circle_end_screen" unique_id=1826897934]
+layout_mode = 0
+offset_left = 155.0
+offset_top = 128.0
+offset_right = 367.0
+offset_bottom = 172.0
+text = "Button that doesnt do shit"
 
 [connection signal="text_changed" from="Turn_screen/Word" to="." method="_on_word_text_changed"]
 [connection signal="pressed" from="Turn_screen/Submit" to="." method="_on_submit_pressed"]
-[connection signal="pressed" from="test" to="." method="_on_test_pressed"]
+[connection signal="pressed" from="Circle_end_screen/I_Know" to="." method="_on_i_know_pressed"]
+[connection signal="pressed" from="Circle_end_screen/I_Dont" to="." method="_on_i_dont_pressed"]

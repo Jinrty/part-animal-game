@@ -20,9 +20,12 @@ var turn_order:Array = []
 var current_player_index:int
 var circle:int = 1
 var players_ready:int
+var total_votes:int = 0
+var votes_for:int = 0
 
 func _ready() -> void:
 	make_game("Multiplayer", "Masterpiece", "Minigames")
+
 
 func make_game(q:String,w:String,e:String) -> void:
 	pick_traitor()
@@ -117,6 +120,15 @@ func show_wait_screen() -> void:
 @rpc("authority", "reliable")
 func show_circle_end_screen() -> void:
 	pass
+	
+@rpc("any_peer", "reliable")
+func vote(vote_for: bool) -> void:
+	total_votes += 1
+	if vote_for:
+		votes_for += 1
+	
+	if total_votes == turn_order.size() - 2:
+		print("All votes!")
 	
 func manage_turn() -> void:
 	return

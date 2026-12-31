@@ -36,6 +36,7 @@ func make_game(q:String,w:String,e:String) -> void:
 	await start
 	alert()
 	show_turn_or_wait_screen(turn_order[current_player_index])
+	print(secret_word)
 
 func pick_traitor() -> void:
 	var temp:int = randi_range(0, NetworkHandler.players.size() - 1)
@@ -81,8 +82,13 @@ func client_ready() -> void:
 func submit_hint(word, player_id) -> void:	
 	$"Current hint".text = "The hint from " + NetworkHandler.players[player_id]["name"] + " is: " + word
 	if  current_player_index == turn_order.size() - 1:
+		
 		current_player_index = 0
 		print("circle finished")
+		
+		if circle == 3:
+			rpc("show_vote_screen")
+			return
 		
 		for player_ID in turn_order:
 			if player_ID == traitor_ID:
@@ -120,6 +126,10 @@ func show_wait_screen() -> void:
 @rpc("authority", "reliable")
 func show_circle_end_screen() -> void:
 	pass
+
+@rpc("authority", "reliable")
+func show_vote_screen() -> void:
+	pass
 	
 @rpc("any_peer", "reliable")
 func vote(vote_for: bool) -> void:
@@ -127,8 +137,17 @@ func vote(vote_for: bool) -> void:
 	if vote_for:
 		votes_for += 1
 	
-	if total_votes == turn_order.size() - 2:
+	if total_votes == turn_order.size() - 1:
 		print("All votes!")
+		if votes_for != total_votes:
+			total_votes = 0
+			votes_for = 0
+			circle += 1
+			current_player_index = 0
+				
+			show_turn_or_wait_screen(turn_order[0])
+		else:
+			rpc("show_vote_screen")
 	
 func manage_turn() -> void:
 	return
